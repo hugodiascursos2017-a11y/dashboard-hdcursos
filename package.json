@@ -8,5 +8,10 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC"
+  "license": "ISC",
+  "dependencies": {
+    "@genkit-ai/firebase": "^1.17.1",
+    "@opentelemetry/exporter-jaeger": "^2.0.1",
+    "@supabase/ssr": "^0.7.0"
+  }
 }

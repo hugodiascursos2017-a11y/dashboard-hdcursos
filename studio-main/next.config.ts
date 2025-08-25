@@ -40,6 +40,28 @@ const nextConfig: NextConfig = {
   compiler: {
     removeConsole: process.env.NODE_ENV === 'production',
   },
+  
+  // Configuração do webpack para resolver problemas de dependências
+  webpack: (config, { isServer }) => {
+    // Resolver problemas com o Handlebars
+    config.resolve.alias['handlebars'] = 'handlebars/dist/handlebars.min.js';
+    
+    // Ignorar módulos problemáticos que não são necessários no navegador
+    if (!isServer) {
+      config.resolve.fallback = {
+        ...config.resolve.fallback,
+        fs: false,
+        path: false,
+        os: false,
+        crypto: false,
+        '@opentelemetry/exporter-jaeger': false,
+        '@genkit-ai/firebase': false,
+      };
+    }
+    
+    return config;
+  },
+  
   experimental: {
     optimizeCss: true,
     optimizePackageImports: [
