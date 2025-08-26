@@ -3,7 +3,7 @@ import type {NextConfig} from 'next';
 const nextConfig: NextConfig = {
   /* config options here */
   reactStrictMode: true,
-  swcMinify: true, // Usar SWC para minificação (mais rápido que Terser)
+  // Removi swcMinify pois não é mais necessário no Next.js 15
   
   // Configurações para melhorar o desempenho de compilação
   typescript: {
@@ -36,7 +36,7 @@ const nextConfig: NextConfig = {
     ],
   },
   
-  // Otimizações adicionais
+  // Otimizações do compilador
   compiler: {
     removeConsole: process.env.NODE_ENV === 'production',
   },
@@ -58,10 +58,10 @@ const nextConfig: NextConfig = {
         '@genkit-ai/firebase': false,
       };
     }
-    
     return config;
   },
   
+  // Configurações experimentais (consolidadas)
   experimental: {
     optimizeCss: true,
     optimizePackageImports: [
@@ -70,17 +70,6 @@ const nextConfig: NextConfig = {
       'lodash',
       'react-icons'
     ],
-  },
-  
-  // Otimizações de compilação
-  compiler: {
-    removeConsole: process.env.NODE_ENV === 'production', // Remove console.logs em produção
-  },
-  
-  // Otimizações de cache
-  experimental: {
-    optimizeCss: true, // Otimiza CSS
-    optimizePackageImports: ['@mui/material', '@mui/icons-material', 'lodash', 'react-icons'],
   },
 };
 
